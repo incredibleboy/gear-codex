@@ -75,7 +75,7 @@ HEADERS = [
 # 唯一派生列插在「通用描述词」之后，原始数据 19 列保持不变。
 DERIVED_HEADERS = ["AI 生图提示词"]
 SHEET_HEADERS = HEADERS[:10] + DERIVED_HEADERS + HEADERS[10:]
-PROMPT_TEMPLATE = "单件物品设定图，主体居中，纯色背景，{描述词}，细节清晰"
+PROMPT_TEMPLATE = "单件物品设定图，主体居中，纯色背景，细节清晰，{描述词}"
 
 CATEGORY_LIST = "刀,剑,斧,匕首,弓箭,法杖,棍棒,法器,枪炮,其他,头部,身体,腿部,靴子,手部,饰品"
 GRADE_LIST = "A 原文可查,B 模型可见,C 据名转写,D 原创设定"
@@ -165,11 +165,12 @@ def write_sheet(wb, title, rows):
     ws.row_dimensions[1].height = 30
     ws.sheet_view.showGridLines = False
 
-    for header, options in (("稀有度", RARITY_LIST), ("类别/部位", CATEGORY_LIST), ("依据等级", GRADE_LIST)):
-        col = get_column_letter(SHEET_HEADERS.index(header) + 1)
-        dv = DataValidation(type="list", formula1=f'"{options}"', allow_blank=False)
-        ws.add_data_validation(dv)
-        dv.add(f"{col}2:{col}{1 + len(rows)}")
+    if rows:
+        for header, options in (("稀有度", RARITY_LIST), ("类别/部位", CATEGORY_LIST), ("依据等级", GRADE_LIST)):
+            col = get_column_letter(SHEET_HEADERS.index(header) + 1)
+            dv = DataValidation(type="list", formula1=f'"{options}"', allow_blank=False)
+            ws.add_data_validation(dv)
+            dv.add(f"{col}2:{col}{1 + len(rows)}")
     return ws
 
 
