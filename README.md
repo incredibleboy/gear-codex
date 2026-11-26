@@ -10,7 +10,7 @@
 npx skills add incredibleboy/gear-codex --skill gear-codex
 ```
 
-该命令来自 skills CLI（[vercel-labs/skills](https://github.com/vercel-labs/skills)，需 Node.js 22.20+）。官方文档说明：CLI 会在仓库根目录发现 `SKILL.md`，也支持 `skills/<name>/SKILL.md` 等目录；本包采用根目录 `SKILL.md`，符合规范，`--skill gear-codex` 对应 `SKILL.md` frontmatter 中的 `name`。仓库推送后可先运行 `npx skills add incredibleboy/gear-codex --list` 确认技能可被发现，再执行安装命令。**本包尚未推送，安装环节未实测，需推送后验证。**
+该命令来自 skills CLI（[vercel-labs/skills](https://github.com/vercel-labs/skills)，需 Node.js 22.20+）。官方文档说明：CLI 会在仓库根目录发现 `SKILL.md`，也支持 `skills/<name>/SKILL.md` 等目录；本包采用根目录 `SKILL.md`，符合规范，`--skill gear-codex` 对应 `SKILL.md` frontmatter 中的 `name`。可先运行 `npx skills add incredibleboy/gear-codex --list` 确认技能可被发现，再执行安装命令。
 
 ## 30 秒跑通
 
